@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PDF Signing App</title>
+    <!-- <link rel="stylesheet" href="/static/css/styles.css" /> -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', path='css/base.css') }}"
+    />
+    <!-- <link
+      rel="stylesheet"
+      href="{{ url_for('static', path='css/styles.css') }}"
+    /> -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', path='css/dashboard.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', path='css/register.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', path='css/login.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', path='css/sign.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>📄 PDF Signing App</h1>
+      <nav>
+        <a href="/dashboard">Dashboard</a> | <a href="/invoices">Invoices</a> |
+        <a href="/logout">Logout</a>
+      </nav>
+    </header>
+    {% block content %}{% endblock %}
+
+    <footer>
+      <p>&copy; 2025 PDF Signer. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

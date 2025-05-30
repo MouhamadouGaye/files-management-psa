@@ -1,0 +1,68 @@
+{% extends "base.html" %} {% block title %}Sign Document{% endblock %} {% block
+head %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/sign.css') }}"
+/>
+{% endblock %} {% block content %}
+<div class="conten-sign">
+  <div class="pdf-signature-container">
+    <div class="pdf-viewer">
+      <!-- Embed your PDF here -->
+      <iframe
+        src="/get-pdf/{{ filename }}"
+        width="100%"
+        height="600px"
+      ></iframe>
+      <p style="color: white">Debug: {{ filename }}</p>
+    </div>
+    <div class="signature-pad-container">
+      <h3>Sign Here:</h3>
+      <canvas id="signatureCanvas" width="400" height="200"></canvas>
+      <div class="signature-buttons">
+        <button id="clearBtn">Clear</button>
+        <button id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Include Signature Pad library -->
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+<script>
+  const canvas = document.getElementById("signatureCanvas");
+  const signaturePad = new SignaturePad(canvas);
+
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    signaturePad.clear();
+  });
+
+  document.getElementById("saveBtn").addEventListener("click", () => {
+    if (signaturePad.isEmpty()) {
+      alert("Please provide a signature first.");
+    } else {
+      const dataURL = signaturePad.toDataURL();
+      // Send the signature to the server
+      fetch("/save-signature/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          filename: "{{ filename }}",
+          signature_data: dataURL,
+        }),
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          alert("Signature saved successfully.");
+          // Optionally, refresh the PDF view to show the signed document
+          document.querySelector("iframe").src = `/get-pdf/${data.signed_file}`;
+        })
+        .catch((error) => {
+          console.error("Error saving signature:", error);
+          alert("Failed to save signature.");
+        });
+    }
+  });
+</script>
+{% endblock %}

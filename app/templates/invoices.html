@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto p-4">
+      <h1 class="text-3xl font-bold mb-6">📄 Invoices Dashboard</h1>
+
+      <!-- Create Invoice Button -->
+      <div class="mb-6">
+        <button
+          onclick="openModal()"
+          class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded"
+        >
+          + New Invoice
+        </button>
+      </div>
+
+      <!-- Invoice List -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for invoice in invoices %}
+        <div class="bg-white shadow-md rounded-lg p-4">
+          <h2 class="text-xl font-semibold">{{ invoice.title }}</h2>
+          <p class="text-gray-600">Client: {{ invoice.client_name }}</p>
+          <p class="text-gray-600">
+            Due: {{ invoice.due_date.strftime('%Y-%m-%d') }}
+          </p>
+          <p class="text-gray-800 font-bold">${{ invoice.amount }}</p>
+          <span
+            class="inline-block mt-2 px-3 py-1 text-sm rounded-full {% if invoice.status.value == 'paid' %} bg-green-200 text-green-800 {% elif invoice.status.value == 'sent' %} bg-blue-200 text-blue-800 {% else %}bg-gray-200 text-gray-800 {% endif %}"
+          >
+            {{ invoice.status | capitalize }}
+          </span>
+
+          <div class="mt-4 flex gap-2">
+            <a
+              onclick="openModal()"
+              href="/invoices/{{ invoice.id }}/edit"
+              class="text-sm text-blue-600 hover:underline"
+              >Edit</a
+            >
+            <a
+              href="/invoices/{{ invoice.id }}/contract"
+              class="text-sm text-indigo-600 hover:underline"
+              >Contract</a
+            >
+            <a
+              href="/invoices/{{ invoice.id }}/pdf"
+              class="text-sm text-green-600 hover:underline"
+              >Download PDF</a
+            >
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Modal for Creating Invoice -->
+    <!-- Modal for Creating Invoice -->
+
+    <div
+      id="invoiceModal"
+      class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50"
+    >
+      <div class="bg-white rounded-lg p-6 w-full max-w-md">
+        <h2 class="text-xl font-bold mb-4">New Invoice</h2>
+        <form action="/invoices/" method="post">
+          <input
+            type="text"
+            name="title"
+            placeholder="Title"
+            required
+            class="w-full mb-3 px-3 py-2 border rounded"
+          />
+          <input
+            type="text"
+            name="client_name"
+            placeholder="Client Name"
+            required
+            class="w-full mb-3 px-3 py-2 border rounded"
+          />
+          <input
+            type="email"
+            name="client_email"
+            placeholder="Client Email"
+            required
+            class="w-full mb-3 px-3 py-2 border rounded"
+          />
+
+          <input
+            type="date"
+            name="due_date"
+            required
+            class="w-full mb-3 px-3 py-2 border rounded"
+          />
+          <textarea
+            name="contract_text"
+            placeholder="Contract details..."
+            rows="5"
+            class="w-full mb-3 px-3 py-2 border rounded"
+          ></textarea>
+
+          <select
+            name="status"
+            id="status"
+            class="w-full py-2 mb-3 border rounded"
+            required
+          >
+            <option value="" disabled selected>
+              Status (Draft, Sent, Paid)
+            </option>
+            <option value="draft">Draft</option>
+            <option value="sent">Sent</option>
+            <option value="paid">Paid</option>
+          </select>
+
+          <div class="mb-4">
+            <label class="block font-semibold mb-2">Line Items</label>
+            <div id="items-container"></div>
+            <button
+              type="button"
+              onclick="addItem()"
+              class="text-blue-600 mt-2 hover:underline"
+            >
+              + Add Item
+            </button>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="text-gray-600">
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+            >
+              Save
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      let itemIndex = 1;
+
+      const addItem = () => {
+        const container = document.getElementById("items-container");
+        const div = document.createElement("div");
+        div.className = "item-row mb-4 flex gap-2";
+        div.innerHTML = `
+      <input
+        type="text"
+        name="description_${itemIndex}"
+        placeholder="Description"
+        class="w-1/2 px-2 py-1 border rounded"
+        required
+      />
+      <input
+        type="number"
+        name="quantity_${itemIndex}"
+        placeholder="Qty"
+        class="w-1/6 px-2 py-1 border rounded"
+        required
+      />
+      <input
+        type="number"
+        step="0.01"
+        name="unit_price_${itemIndex}"
+        placeholder="Unit Price"
+        class="w-1/3 px-2 py-1 border rounded"
+        required
+      />
+      <button type="button" onclick="removeItem(this)" class="text-red-600">✖</button>
+    `;
+        container.appendChild(div);
+        itemIndex++;
+      };
+
+      const removeItem = (btn) => {
+        btn.parentElement.remove();
+      };
+    </script>
+
+    <script>
+      const openModal = () => {
+        document.getElementById("invoiceModal").classList.remove("hidden");
+      };
+
+      const closeModal = () => {
+        document.getElementById("invoiceModal").classList.add("hidden");
+      };
+    </script>
+  </body>
+</html>

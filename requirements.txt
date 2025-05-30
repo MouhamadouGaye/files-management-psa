@@ -1,0 +1,24 @@
+fastapi
+uvicorn
+sqlalchemy
+pymysql
+jinja2
+python-multipart
+email-validator
+fastapi-mail
+python-jose[cryptography]
+passlib
+bcrypt
+PyPDF2
+reportlab # this is for getting canvas
+pydantic_settings
+PyMuPDF
+aiofiles     #the same purpose as shutil
+shutil
+weasyprint    #I got an issue with that, I add these :  "brew install pango cairo gdk-pixbuf libffi" after that I uninstalled, isntall again weasyprint
+pdfkit
+wkhtmltopdf
+
+
+
+# pip install 'python-jose[cryptography]'

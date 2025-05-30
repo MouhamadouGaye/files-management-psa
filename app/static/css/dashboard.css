@@ -1,0 +1,137 @@
+/* content */
+.content {
+  display: flex;
+  margin: auto;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1b163e 0%, #1b163e 100%);
+}
+
+/* Dashboard Container */
+.dashboard-container {
+  max-width: 900px;
+  overflow: auto;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+  font-size: 2em;
+}
+
+.dashboard-header p {
+  color: #666;
+  margin-top: 8px;
+}
+
+/* Upload Section */
+.upload-section {
+  margin-bottom: 30px;
+}
+
+.upload-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.upload-label {
+  background-color: #e0e0e0;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-label input[type="file"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.upload-label span {
+  font-weight: 500;
+}
+
+.upload-button {
+  background-color: #1976d2;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.upload-button:hover {
+  background-color: #1565c0;
+}
+
+/* When the file is uploaded I ll get the button color changed */
+.upload-button.active-upload {
+  /* background-color: #4caf50; */
+  /* green */
+  background-color: #1565c0;
+  color: greenyellow;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.upload-button.active-upload::before {
+  content: " ✅ File Ready for";
+  margin-left: 8px;
+  font-size: 0.9em;
+}
+
+/* Files Section */
+.files-section h3 {
+  margin-bottom: 15px;
+}
+
+.file-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.file-name {
+  font-weight: 500;
+}
+
+.file-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-link {
+  text-decoration: none;
+  color: #1976d2;
+  font-weight: 500;
+}
+
+.action-link:hover {
+  text-decoration: underline;
+}
