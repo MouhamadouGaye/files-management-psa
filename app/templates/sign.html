@@ -1,9 +1,6 @@
-{% extends "base.html" %} {% block title %}Sign Document{% endblock %} {% block
-head %}
-<link
-  rel="stylesheet"
-  href="{{ url_for('static', filename='css/sign.css') }}"
-/>
+{% extends "base.html" %} {% block head %} {% block title %}Sign Document{%
+endblock %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/sign.css') }}" />
 {% endblock %} {% block content %}
 <div class="conten-sign">
   <div class="pdf-signature-container">

@@ -1,19 +1,14 @@
 {% extends "base.html" %} {% block title %} Login {% endblock %} {% block head
 %}
-<link rel="stylesheet" href="{{ url_for('static', path='css/login.css') }}" />
+<!-- <link rel="stylesheet" href="{{ url_for('static', path='css/login.css') }}" /> -->
 {% endblock %} {% block content %}
 <div class="content-login">
   <div class="form-container">
-    <form class="registration-form" method="post" action="/login">
+    <form method="post" action="/login">
       <h2>Login</h2>
       <div class="input-group">
-        <input
-          type="text"
-          name="username"
-          placeholder="Username"
-          required
-        /><br />
-        <label>Username</label>
+        <input type="email" name="email" placeholder="email" required /><br />
+        <label>email</label>
       </div>
       <div class="input-group">
         <input

@@ -476,7 +476,7 @@ async def get_dashboard(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
-    print("This is the user: " + current_user.username)
+    print("This is the user: " + current_user.email)
     files = db.query(UploadedFile).filter_by(owner_id=current_user.id).order_by(UploadedFile.upload_time.desc()).all()
     return templates.TemplateResponse("dashboard.html", {"request": request, "files": files})
 

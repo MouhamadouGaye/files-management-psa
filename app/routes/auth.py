@@ -124,6 +124,7 @@ router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
 
 
+
 class Role(str, Enum):
     user = "user"
     admin = "admin"
@@ -136,7 +137,7 @@ async def register_user(
     role: Role = Form(Role.user),  # Default role is "user"
     db: Session = Depends(get_db)
 ):
-    existing_user = db.query(User).filter(User.username == username).first()
+    existing_user = db.query(User).filter(User.email == email).first()
     if existing_user:
         raise HTTPException(status_code=400, detail="Username already taken")
 
@@ -215,17 +216,18 @@ async def login_get(request: Request):
 
 @router.post("/login")
 async def login_post(
-    username: str = Form(...),
+    email: str = Form(...),
     password: str = Form(...),
     db: Session = Depends(get_db)
 ):
-    user = auth_util.authenticate_user(db, username, password)
+
+    user = auth_util.authenticate_user(db, email,password)
     if not user:
-        raise HTTPException(status_code=400, detail="Invalid credentials")
+        raise HTTPException(status_code=400, detail="*Invalid credentials")
 
     # ✅ Generate JWT token
     access_token = jwt.encode(
-        {"sub": user.username},  # You can add expiry if desired
+        {"sub": user.email},  # You can add expiry if desired
         SECRET_KEY,
         algorithm=ALGORITHM
     )

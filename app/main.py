@@ -24,9 +24,12 @@ from sqlalchemy.orm import Session
 
 app = FastAPI()
 
+
+# Templates
+templates = Jinja2Templates(directory="app/templates")
+
 # Mount static files
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
-
 
 # ✅ Add CORS middleware configuration here
 app.add_middleware(
@@ -55,8 +58,6 @@ app.include_router(pdf.router)
 app.include_router(download_invoice_pdf.router)
 app.include_router(send_invoice.router)
 
-# Templates
-templates = Jinja2Templates(directory="app/templates")
 
 
 @app.get("/users/")

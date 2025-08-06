@@ -1,4 +1,4 @@
-* {
+/* * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -13,9 +13,14 @@ body {
   background: linear-gradient(135deg, #1b163e 0%, #1b163e 100%);
 }
 
-header,
+/* /* */
+header {
+  background-color: rgb(41, 0, 77);
+  color: white;
+}
 footer {
-  background: #f2f2f2;
+  /* background: #f2f2f2; */
+  background: black;
   padding: 10px 20px;
   text-align: center;
 }
